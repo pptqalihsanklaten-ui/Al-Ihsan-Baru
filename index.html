@@ -9,7 +9,14 @@
 
 <section class="section" id="loginCard">
 <h2>👋 Selamat Datang</h2>
-<button class="btn-blue" onclick="loginAdmin()">Masuk Sebagai ADMIN</button>
+<button class="btn-blue" onclick="showAdminForm()">Masuk Sebagai ADMIN</button>
+<div id="adminForm" class="hidden" style="margin-top:10px;border:1px solid #334155;border-radius:12px;padding:12px">
+<p class="muted">Admin wajib isi email + password. Kalau salah, ditolak.</p>
+<input id="adminEmail" placeholder="Email Admin" value="pptqalihsan2@gmail.com">
+<input id="adminPass" type="password" placeholder="Password Admin">
+<button class="btn-blue" onclick="loginAdmin()">MASUK ADMIN</button>
+<div id="adminMsg"></div>
+</div>
 <div class="or">— atau —</div>
 <input id="kodeWali" placeholder="Kode Wali, contoh: ROZAQ-RIDHO">
 <button class="btn-orange" onclick="loginWali()">Masuk Sebagai WALI</button>

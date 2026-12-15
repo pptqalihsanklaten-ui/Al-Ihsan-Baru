@@ -36,7 +36,17 @@ async function loadAll(){
     document.getElementById('diag').innerHTML='<p class=ok>✅ Nyambung ke Project BARU. Santri: '+santri.length+' | Wali: '+wali.length+'</p>';
   }catch(e){ document.getElementById('diag').innerHTML='<p class=err>❌ '+e.message+'</p>'; document.getElementById('cSantri').innerText='ERR'; alert('Gagal load: '+e.message); }
 }
-function loginAdmin(){ if(!SB_KEY || SB_KEY==='TEMPEL_ANON_KEY_DI_SINI'){ alert('Key belum diisi di config.js! Buka config.js, tempel Anon Key di SUPABASE_ANON_KEY, lalu upload lagi.'); return; } ROLE='ADMIN'; localStorage.setItem('ROLE','ADMIN'); document.getElementById('app').classList.remove('hidden'); document.getElementById('adminMenu').style.display='block'; loadAll(); window.scrollTo(0,0); showPopup('Selamat Datang Admin','Dashboard siap, Total Santri dimuat.'); }
+function showAdminForm(){ document.getElementById('adminForm').classList.remove('hidden'); document.getElementById('adminEmail').focus(); }
+function loginAdmin(){
+  // CEK PASSWORD DULU - kalau salah, tolak, jangan masuk
+  let em = (document.getElementById('adminEmail') ? document.getElementById('adminEmail').value.trim() : CONFIG.ADMIN_EMAIL);
+  let pw = (document.getElementById('adminPass') ? document.getElementById('adminPass').value : '');
+  if(em !== CONFIG.ADMIN_EMAIL || pw !== CONFIG.ADMIN_PASSWORD){
+    let m=document.getElementById('adminMsg'); if(m) m.innerHTML='<p class=err>❌ Email / Password Admin salah! Ditolak.</p>';
+    else alert('Email / Password Admin salah!');
+    return;
+  }
+ if(!SB_KEY || SB_KEY==='TEMPEL_ANON_KEY_DI_SINI'){ alert('Key belum diisi di config.js! Buka config.js, tempel Anon Key di SUPABASE_ANON_KEY, lalu upload lagi.'); return; } ROLE='ADMIN'; localStorage.setItem('ROLE','ADMIN'); document.getElementById('app').classList.remove('hidden'); document.getElementById('adminMenu').style.display='block'; loadAll(); window.scrollTo(0,0); showPopup('Selamat Datang Admin','Dashboard siap, Total Santri dimuat.'); }
 async function loginWali(){
   if(!SB_KEY || SB_KEY==='TEMPEL_ANON_KEY_DI_SINI'){ alert('Key belum diisi di config.js! Buka config.js, tempel Anon Key di SUPABASE_ANON_KEY, lalu upload lagi.'); return; }
   let kode=document.getElementById('kodeWali').value.trim().toUpperCase(); if(!kode) return alert('Isi kode wali dulu');
